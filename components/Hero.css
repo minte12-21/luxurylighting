@@ -1,66 +1,56 @@
 .hr {
   position: relative;
-  min-height: clamp(600px, 88vh, 780px);
+  min-height: clamp(540px, 46vw, 680px);
   display: flex;
   align-items: center;
-  padding: 110px 0 90px;
+  padding: 100px 0 70px;
   background: var(--bg);
   overflow: hidden;
 }
 
 .hr-bg { position: absolute; inset: 0; }
-.hr-img { object-fit: cover; object-position: 70% center; }
+.hr-img { object-fit: cover; object-position: center 72%; }
 
+/* DESKTOP: dark on the left, photo visible on the right */
 .hr-overlay {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(5, 11, 7, 0.97) 0%, rgba(5, 11, 7, 0.82) 42%, rgba(5, 11, 7, 0.2) 100%),
-    linear-gradient(180deg, rgba(5, 11, 7, 0.55) 0%, transparent 30%);
-}
-.hr-fade {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 120px;
-  background: linear-gradient(to top, rgba(5, 11, 7, 0.9), transparent);
+    linear-gradient(90deg, rgba(5, 11, 7, 0.96) 0%, rgba(5, 11, 7, 0.8) 34%, rgba(5, 11, 7, 0.15) 62%, rgba(5, 11, 7, 0) 100%),
+    linear-gradient(180deg, rgba(5, 11, 7, 0.55) 0%, transparent 25%);
 }
 
-.hr-inner { position: relative; width: 100%; }
+.hr-swoosh { display: none; }
+
+.hr-inner { position: relative; z-index: 2; width: 100%; }
 .hr-content { max-width: 600px; }
 
-.hr-tag { font-size: 14px; margin-bottom: 14px; }
+.hr-tag { font-size: 13px; margin-bottom: 12px; }
 
 .hr-title {
   display: flex;
   flex-direction: column;
-  font-size: clamp(50px, 9vw, 96px);
-  line-height: 0.98;
+  font-size: clamp(44px, 4.8vw, 72px);
+  line-height: 1;
   letter-spacing: -0.02em;
 }
 .hr-title .text-green { text-shadow: 0 0 40px rgba(62, 224, 106, 0.35); }
 
 .hr-desc {
-  margin: 24px 0 0;
-  max-width: 480px;
-  color: #c9d8cf;
-  font-size: 17px;
+  margin: 20px 0 0;
+  max-width: 450px;
+  color: #d3e0d8;
+  font-size: 16px;
 }
 
-.hr-badges {
-  margin-top: 30px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px 0;
-}
+.hr-badges { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 14px 0; }
 .hr-badge {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 0 22px;
-  border-left: 1px solid rgba(255, 255, 255, 0.18);
-  font-size: 13px;
+  gap: 10px;
+  padding: 0 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 12.5px;
   font-weight: 500;
   line-height: 1.3;
   color: #e6efe9;
@@ -68,22 +58,22 @@
 .hr-badge:first-child { padding-left: 0; border-left: none; }
 .hr-badge-icon { color: var(--green); display: grid; place-items: center; }
 
+.hr-cta { margin-top: 32px; }
 .hr-btn {
-  margin-top: 36px;
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  padding: 7px 7px 7px 30px;
+  padding: 6px 6px 6px 28px;
   border-radius: 999px;
   background: var(--green);
   color: var(--on-green);
   font-weight: 700;
-  font-size: 17px;
+  font-size: 16px;
   transition: box-shadow 0.3s, transform 0.3s;
 }
 .hr-btn span {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: var(--on-green);
   color: var(--green);
@@ -94,27 +84,55 @@
 .hr-btn:hover { box-shadow: var(--glow); transform: translateY(-3px); }
 .hr-btn:hover span { transform: translateX(4px); }
 
-/* ---------- MOBILE: compact like the design, 3 badges in ONE row ---------- */
+/* ============ MOBILE: like your phone design ============ */
 @media (max-width: 700px) {
-  .hr { min-height: 0; padding: 92px 0 40px; }
-  .hr-img { object-position: 80% center; }
+  .hr {
+    min-height: min(100svh, 780px);
+    align-items: stretch;
+    padding: 92px 0 56px;
+    background:
+      radial-gradient(circle at 75% 22%, rgba(255, 190, 80, 0.16), transparent 50%),
+      var(--bg);
+  }
+
+  /* photo sits in the lower part so all products show */
+  .hr-bg { inset: auto 0 0 0; height: 64%; }
+  .hr-img { object-position: 82% 70%; }
   .hr-overlay {
     background:
-      linear-gradient(90deg, rgba(5, 11, 7, 0.93) 0%, rgba(5, 11, 7, 0.6) 58%, rgba(5, 11, 7, 0.1) 100%),
-      linear-gradient(180deg, rgba(5, 11, 7, 0.5) 0%, transparent 30%);
+      linear-gradient(180deg, #050b07 0%, rgba(5, 11, 7, 0.55) 30%, rgba(5, 11, 7, 0) 58%, rgba(5, 11, 7, 0.15) 100%);
   }
-  .hr-fade { height: 60px; }
 
+  /* green curve at the bottom */
+  /* .hr-swoosh {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    left: -15%;
+    right: -15%;
+    bottom: -70px;
+    height: 130px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #0a5a2a 0%, #3ee06a 55%, #0a5a2a 100%);
+    box-shadow: 0 -8px 40px rgba(62, 224, 106, 0.55);
+  } */
+
+  .hr-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
   .hr-content { max-width: none; }
-  .hr-tag { font-size: 10.5px; letter-spacing: 0.18em; margin-bottom: 8px; }
-  .hr-title { font-size: clamp(34px, 10.5vw, 44px); }
-  .hr-desc { font-size: 12.5px; margin-top: 14px; max-width: 64%; line-height: 1.5; }
+
+  .hr-tag { font-size: 12px; letter-spacing: 0.3em; }
+  .hr-title { font-size: clamp(42px, 13vw, 54px); }
+  .hr-desc { font-size: 14px; margin-top: 16px; max-width: 78%; }
 
   .hr-badges { flex-wrap: nowrap; gap: 0; margin-top: 18px; width: 100%; }
   .hr-badge { flex: 1 1 0; min-width: 0; padding: 0 8px; gap: 6px; font-size: 10px; }
   .hr-badge:first-child { padding-left: 0; }
-  .hr-badge-icon svg { width: 18px; height: 18px; }
+  .hr-badge-icon svg { width: 20px; height: 20px; }
 
-  .hr-btn { margin-top: 20px; font-size: 14px; padding: 5px 5px 5px 22px; gap: 10px; }
-  .hr-btn span { width: 34px; height: 34px; }
+  .hr-cta { text-align: center; margin-top: 24px; }
+  .hr-btn { font-size: 16px; padding: 6px 6px 6px 30px; }
 }

@@ -1,19 +1,19 @@
+"use client";
 import Image from "next/image";
 import { ShieldCheck, Truck, Handshake, ArrowRight } from "lucide-react";
+import { useShop } from "./ShopContext";
 import "./Hero.css";
 
-const badges = [
-  { icon: ShieldCheck, top: "High Quality", bottom: "Products" },
-  { icon: Truck, top: "Fast Delivery", bottom: "(Addis Ababa)" },
-  { icon: Handshake, top: "Trusted &", bottom: "Reliable" },
-];
+const icons = [ShieldCheck, Truck, Handshake];
 
 export default function Hero() {
+  const { t } = useShop();
+
   return (
     <section id="home" className="hr">
       <div className="hr-bg">
         <Image
-          src="/images/hero.png"
+          src="/images/hero.webp"
           alt="Luxury Electrical lighting products"
           fill
           priority
@@ -21,41 +21,42 @@ export default function Hero() {
           className="hr-img"
         />
         <div className="hr-overlay" />
-        <div className="hr-fade" />
       </div>
+      <span className="hr-swoosh" />
 
       <div className="container hr-inner">
         <div className="hr-content">
-          <p className="eyebrow hr-tag">Lighting your world</p>
+          <p className="eyebrow hr-tag">{t("hero_tag")}</p>
 
           <h1 className="hr-title">
             <span>LUXURY</span>
             <span className="text-green">ELECTRICAL</span>
           </h1>
 
-          <p className="hr-desc">
-            High quality electrical and lighting products for your home, office
-            and business. Modern design, reliable brands, and affordable
-            prices.
-          </p>
+          <p className="hr-desc">{t("hero_desc")}</p>
 
           <div className="hr-badges">
-            {badges.map(({ icon: Icon, top, bottom }) => (
-              <div key={top} className="hr-badge">
-                <span className="hr-badge-icon">
-                  <Icon size={22} />
-                </span>
-                <span>
-                  {top}
-                  <br />
-                  {bottom}
-                </span>
-              </div>
-            ))}
+            {t("hero_badges").map(([top, bottom], i) => {
+              const Icon = icons[i];
+              return (
+                <div key={i} className="hr-badge">
+                  <span className="hr-badge-icon">
+                    <Icon size={22} />
+                  </span>
+                  <span>
+                    {top}
+                    <br />
+                    {bottom}
+                  </span>
+                </div>
+              );
+            })}
           </div>
+        </div>
 
+        <div className="hr-cta">
           <a href="#categories" className="hr-btn">
-            Shop Now
+            {t("hero_shop")}
             <span>
               <ArrowRight size={18} />
             </span>

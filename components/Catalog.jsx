@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, Send, SearchX } from "lucide-react";
 import Reveal from "./Reveal";
@@ -8,21 +8,23 @@ import { categories, products } from "../lib/data";
 import { SITE } from "../lib/config";
 import "./Catalog.css";
 
-const tg = (text) =>
-  `https://t.me/${SITE.inbox}?text=${encodeURIComponent(text)}`;
+const STEP = 8;
+const tg = (text) => `https://t.me/${SITE.inbox}?text=${encodeURIComponent(text)}`;
 
 export default function Catalog() {
-  const { query, setQuery, category, setCategory } = useShop();
+  const { query, setQuery, category, setCategory, t, cat } = useShop();
+  const [shown, setShown] = useState(STEP);
   const q = query.trim().toLowerCase();
 
   const goToProducts = () =>
     document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
 
-  // when someone types in the navbar search, jump to the results
+  useEffect(() => setShown(STEP), [category, q]);
+
   useEffect(() => {
     if (!q) return;
-    const t = setTimeout(goToProducts, 450);
-    return () => clearTimeout(t);
+    const timer = setTimeout(goToProducts, 450);
+    return () => clearTimeout(timer);
   }, [q]);
 
   const explore = (id) => {
@@ -31,17 +33,22 @@ export default function Catalog() {
     setTimeout(goToProducts, 50);
   };
 
-  const catName = (id) => categories.find((c) => c.id === id)?.title;
+  const enTitle = (id) => categories.find((c) => c.id === id)?.title || "";
+  const catName = (id) => {
+    const c = categories.find((c) => c.id === id);
+    return c ? cat(c).title : "";
+  };
 
   const list = q
     ? products.filter((x) =>
-        `${x.name} ${catName(x.category)}`.toLowerCase().includes(q)
+        `${x.name} ${enTitle(x.category)} ${catName(x.category)}`.toLowerCase().includes(q)
       )
     : category === "all"
     ? products
     : products.filter((x) => x.category === category);
 
   const activeCat = categories.find((c) => c.id === category);
+  const visible = list.slice(0, shown);
 
   return (
     <>
@@ -51,8 +58,8 @@ export default function Catalog() {
           <Reveal>
             <div className="ct-head">
               <div>
-                <p className="eyebrow">Our products</p>
-                <h2 className="ct-title">Top Categories</h2>
+                <p className="eyebrow">{t("ct_eyebrow")}</p>
+                <h2 className="ct-title">{t("ct_title")}</h2>
               </div>
               <a
                 href="#products"
@@ -62,7 +69,7 @@ export default function Catalog() {
                   setCategory("all");
                 }}
               >
-                View All Products <ArrowRight size={16} />
+                {t("ct_all")} <ArrowRight size={16} />
               </a>
             </div>
           </Reveal>
@@ -74,15 +81,15 @@ export default function Catalog() {
                   <span className="ct-img">
                     <Image
                       src={c.image}
-                      alt={c.title}
+                      alt={cat(c).title}
                       fill
-                      sizes="(max-width: 700px) 33vw, (max-width: 1100px) 33vw, 190px"
+                      sizes="(max-width: 1100px) 33vw, 190px"
                     />
                   </span>
                   <span className="ct-row">
                     <span className="ct-text">
-                      <b>{c.title}</b>
-                      <small>{c.sub}</small>
+                      <b>{cat(c).title}</b>
+                      <small>{cat(c).sub}</small>
                     </span>
                     <span className="ct-go">
                       <ArrowRight size={16} />
@@ -100,38 +107,33 @@ export default function Catalog() {
         <div className="container">
           <Reveal>
             <div className="pr-head">
-              <p className="eyebrow">Catalog</p>
+              <p className="eyebrow">{t("pr_eyebrow")}</p>
               <h2 className="pr-title">
                 {q ? (
                   <>
-                    Results for <span className="text-green">“{query.trim()}”</span>
+                    {t("pr_results")} <span className="text-green">“{query.trim()}”</span>
                   </>
                 ) : (
                   <>
-                    Our <span className="text-green">Products</span>
+                    {t("pr_title_a")} <span className="text-green">{t("pr_title_b")}</span>
                   </>
                 )}
               </h2>
-              <p className="pr-sub">
-                Prices change often, so tap a product to ask for today&apos;s
-                price on Telegram.
-              </p>
+              <p className="pr-sub">{t("pr_sub")}</p>
             </div>
           </Reveal>
 
           <div className="pr-filters">
-            {[{ id: "all", title: "All" }, ...categories].map((c) => (
+            {[{ id: "all" }, ...categories].map((c) => (
               <button
                 key={c.id}
                 onClick={() => {
                   setQuery("");
                   setCategory(c.id);
                 }}
-                className={`pr-filter ${
-                  !q && category === c.id ? "pr-filter-on" : ""
-                }`}
+                className={`pr-filter ${!q && category === c.id ? "pr-filter-on" : ""}`}
               >
-                {c.title}
+                {c.id === "all" ? t("pr_all") : cat(c).title}
               </button>
             ))}
           </div>
@@ -143,10 +145,10 @@ export default function Catalog() {
               </span>
               <h3>
                 {q
-                  ? `No products match “${query.trim()}”`
-                  : `${activeCat?.title} is coming soon`}
+                  ? `${t("pr_nomatch")} “${query.trim()}”`
+                  : `${activeCat ? cat(activeCat).title : ""} ${t("pr_soon")}`}
               </h3>
-              <p>Tell us what you need and we&apos;ll reply on Telegram.</p>
+              <p>{t("pr_tell")}</p>
               <a
                 href={tg(
                   q
@@ -157,12 +159,12 @@ export default function Catalog() {
                 rel="noopener noreferrer"
                 className="pr-empty-btn"
               >
-                <Send size={17} /> Ask on Telegram
+                <Send size={17} /> {t("pr_asktg")}
               </a>
             </div>
           ) : (
             <div key={`${category}-${q}`} className="pr-grid">
-              {list.map((item, i) => (
+              {visible.map((item, i) => (
                 <Reveal key={`${item.name}-${i}`} delay={(i % 4) * 90}>
                   <article className="pr-card">
                     <div className="pr-img">
@@ -181,12 +183,20 @@ export default function Catalog() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        <Send size={15} /> Ask price
+                        <Send size={15} /> {t("pr_ask")}
                       </a>
                     </div>
                   </article>
                 </Reveal>
               ))}
+            </div>
+          )}
+
+          {list.length > shown && (
+            <div className="pr-loadwrap">
+              <button className="pr-load" onClick={() => setShown((s) => s + STEP)}>
+                {t("pr_load")} ({list.length - shown})
+              </button>
             </div>
           )}
 
@@ -197,7 +207,7 @@ export default function Catalog() {
               rel="noopener noreferrer"
               className="pr-more-btn"
             >
-              View all on Telegram <ArrowRight size={17} />
+              {t("pr_more_tg")} <ArrowRight size={17} />
             </a>
           </div>
         </div>

@@ -179,3 +179,33 @@
 @media (min-width: 1280px) {
   .nv-phones { display: flex; }
 }
+
+.nv-lang {
+  display: none;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.nv-lang:hover { border-color: var(--green); color: var(--green); }
+.nv-lang-m {
+  margin-top: 6px;
+  padding: 12px;
+  border-radius: 999px;
+  border: 1px solid var(--green);
+  background: transparent;
+  color: var(--green);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+@media (min-width: 640px) {
+  .nv-lang { display: inline-flex; align-items: center; }
+  .nv-lang-m { display: none; }
+}

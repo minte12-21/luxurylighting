@@ -7,18 +7,20 @@ import { useShop } from "./ShopContext";
 import "./Navbar.css";
 
 const links = [
-  { href: "#home", label: "Home", ids: ["home"] },
-  { href: "#categories", label: "Products", ids: ["categories", "products"] },
-  { href: "#about", label: "About Us", ids: ["about"] },
-  { href: "#gallery", label: "Gallery", ids: ["gallery"] },
-  { href: "#contact", label: "Contact", ids: ["contact"] },
+  { href: "#home", key: "nav_home", ids: ["home"] },
+  { href: "#categories", key: "nav_products", ids: ["categories", "products"] },
+  { href: "#about", key: "nav_about", ids: ["about"] },
+  { href: "#gallery", key: "nav_gallery", ids: ["gallery"] },
+  { href: "#contact", key: "nav_contact", ids: ["contact"] },
 ];
 
 export default function Navbar() {
-  const { query, setQuery } = useShop();
+  const { query, setQuery, lang, setLang, t } = useShop();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
+
+  const toggleLang = () => setLang(lang === "en" ? "am" : "en");
 
   useEffect(() => {
     const onScroll = () => {
@@ -50,12 +52,8 @@ export default function Navbar() {
 
         <nav className="nv-links" aria-label="Main">
           {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className={active === l.ids[0] ? "nv-active" : ""}
-            >
-              {l.label}
+            <a key={l.href} href={l.href} className={active === l.ids[0] ? "nv-active" : ""}>
+              {t(l.key)}
             </a>
           ))}
         </nav>
@@ -65,7 +63,7 @@ export default function Navbar() {
             <Search size={17} />
             <input
               type="search"
-              placeholder="Search products..."
+              placeholder={t("nav_search")}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               aria-label="Search products"
@@ -77,9 +75,13 @@ export default function Navbar() {
             <a href={`tel:${SITE.phones[1]}`}>{formatPhone(SITE.phones[1])}</a>
           </div>
 
+          <button className="nv-lang" onClick={toggleLang} aria-label="Change language">
+            {t("nav_lang")}
+          </button>
+
           <a href={`tel:${SITE.phones[0]}`} className="nv-call">
             <Phone size={17} />
-            <span>Call Now</span>
+            <span>{t("nav_call")}</span>
           </a>
 
           <button
@@ -99,7 +101,7 @@ export default function Navbar() {
             <Search size={17} />
             <input
               type="search"
-              placeholder="Search products..."
+              placeholder={t("nav_search")}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               aria-label="Search products"
@@ -107,9 +109,12 @@ export default function Navbar() {
           </label>
           {links.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
-              {l.label}
+              {t(l.key)}
             </a>
           ))}
+          <button className="nv-lang-m" onClick={toggleLang}>
+            {lang === "en" ? "አማርኛ" : "English"}
+          </button>
           <div className="nv-mobile-phones">
             {SITE.phones.map((p) => (
               <a key={p} href={`tel:${p}`}>

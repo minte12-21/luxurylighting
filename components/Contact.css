@@ -122,3 +122,23 @@
   .cn-loc h3 { font-size: 20px; }
   .cn-loc p { font-size: 13px; }
 }
+
+.cn-map {
+  margin-top: 20px;
+  height: 340px;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 5px solid #0f2218;
+  background: var(--panel);
+  box-shadow: 0 0 0 1px var(--green), 0 24px 60px rgba(62, 224, 106, 0.2);
+}
+.cn-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(0.25) contrast(1.05);
+}
+@media (min-width: 900px) {
+  .cn-map { height: 420px; margin-top: 28px; }
+}

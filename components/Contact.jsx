@@ -1,24 +1,30 @@
+"use client";
 import { Phone, Send, MapPin, Clock, Link2 } from "lucide-react";
 import Reveal from "./Reveal";
+import { useShop } from "./ShopContext";
 import { SITE } from "../lib/config";
 import "./Contact.css";
 
-// +251911948627 -> 0911948627
 const local = (p) => "0" + p.replace("+251", "");
 
 export default function Contact() {
+  const { t, lang } = useShop();
+  const am = lang === "am";
+  const city = am ? t("cn_city") : SITE.address.split(",")[0];
+  const area = am ? t("cn_area") : SITE.area;
+  const hours = am ? t("cn_hours") : SITE.hours;
+
   return (
     <section id="contact" className="cn">
       <div className="container">
         <Reveal>
           <div className="cn-band">
-            {/* Order by call */}
             <div className="cn-call">
               <div className="cn-title">
                 <span className="cn-icon">
                   <Phone size={20} />
                 </span>
-                <h3>Order by Call</h3>
+                <h3>{t("cn_call")}</h3>
               </div>
               <div className="cn-phones">
                 {SITE.phones.map((p) => (
@@ -29,14 +35,13 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Telegram */}
             <div className="cn-tg">
               <div className="cn-title">
                 <span className="cn-icon cn-icon-tg">
                   <Send size={20} />
                 </span>
                 <div>
-                  <small>Inbox me</small>
+                  <small>{t("cn_inbox")}</small>
                   <h3 className="cn-blue">@{SITE.inbox}</h3>
                 </div>
               </div>
@@ -47,28 +52,39 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   className="cn-join-btn"
                 >
-                  <Send size={15} /> Join <Link2 size={15} />
+                  <Send size={15} /> {t("cn_join")} <Link2 size={15} />
                 </a>
                 <span className="cn-link">t.me/{SITE.telegram}</span>
               </div>
             </div>
 
-            {/* Location */}
             <div className="cn-loc">
               <span className="cn-icon">
                 <MapPin size={20} />
               </span>
               <div>
                 <h3>
-                  {SITE.address.split(",")[0]}
+                  {city}
                   <br />
-                  {SITE.area}
+                  {area}
                 </h3>
                 <p>
-                  <Clock size={13} /> {SITE.hours}
+                  <Clock size={13} /> {hours}
                 </p>
               </div>
             </div>
+          </div>
+        </Reveal>
+
+        <Reveal delay={120}>
+          <div className="cn-map">
+            <iframe
+              title="Luxury Electrical location"
+              src={SITE.mapEmbed}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
           </div>
         </Reveal>
       </div>

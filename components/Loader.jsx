@@ -7,7 +7,7 @@ export default function Loader() {
   const [gone, setGone] = useState(false);
 
   useEffect(() => {
-    const finish = () => setTimeout(() => setHide(true), 800);
+    const finish = () => setTimeout(() => setHide(true), 250);
     if (document.readyState === "complete") finish();
     else window.addEventListener("load", finish);
     return () => window.removeEventListener("load", finish);
@@ -15,7 +15,7 @@ export default function Loader() {
 
   useEffect(() => {
     if (!hide) return;
-    const t = setTimeout(() => setGone(true), 700);
+    const t = setTimeout(() => setGone(true), 400);
     return () => clearTimeout(t);
   }, [hide]);
 

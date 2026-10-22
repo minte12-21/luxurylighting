@@ -6,11 +6,10 @@ import { useShop } from "./ShopContext";
 import { products } from "../lib/data";
 import "./Gallery.css";
 
-// 9 photos picked from your products (every 3rd one)
 const shots = products.filter((_, i) => i % 3 === 0).slice(0, 9);
 
 export default function Gallery() {
-  const { setQuery, setCategory } = useShop();
+  const { setQuery, setCategory, t } = useShop();
 
   const toCatalog = () =>
     setTimeout(
@@ -18,7 +17,6 @@ export default function Gallery() {
       50
     );
 
-  // clicking a photo opens that product in the catalog
   const open = (name) => {
     setCategory("all");
     setQuery(name);
@@ -37,13 +35,13 @@ export default function Gallery() {
         <Reveal>
           <div className="gl-head">
             <div>
-              <p className="eyebrow">Gallery</p>
+              <p className="eyebrow">{t("gl_eyebrow")}</p>
               <h2 className="gl-title">
-                Our <span className="text-green">Gallery</span>
+                {t("gl_title_a")} <span className="text-green">{t("gl_title_b")}</span>
               </h2>
             </div>
             <button className="gl-all" onClick={openAll}>
-              View Catalog <ArrowRight size={16} />
+              {t("gl_all")} <ArrowRight size={16} />
             </button>
           </div>
         </Reveal>
@@ -52,16 +50,11 @@ export default function Gallery() {
           {shots.map((s, i) => (
             <Reveal key={s.name} delay={(i % 4) * 80} className={i === 0 ? "gl-big" : ""}>
               <button className="gl-item" onClick={() => open(s.name)}>
-                <Image
-                  src={s.image}
-                  alt={s.name}
-                  fill
-                  sizes="(max-width: 640px) 50vw, 300px"
-                />
+                <Image src={s.image} alt={s.name} fill sizes="(max-width: 640px) 50vw, 300px" />
                 <span className="gl-over">
                   <b>{s.name}</b>
                   <small>
-                    View in catalog <ArrowUpRight size={14} />
+                    {t("gl_view")} <ArrowUpRight size={14} />
                   </small>
                 </span>
               </button>

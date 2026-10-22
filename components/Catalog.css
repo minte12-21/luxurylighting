@@ -231,3 +231,18 @@
   .ct-grid { grid-template-columns: repeat(6, 1fr); gap: 16px; }
   .pr-grid { grid-template-columns: repeat(4, 1fr); gap: 22px; }
 }
+
+.pr-loadwrap { margin-top: 36px; text-align: center; }
+.pr-load {
+  padding: 14px 32px;
+  border-radius: 999px;
+  border: none;
+  background: var(--green);
+  color: var(--on-green);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.pr-load:hover { box-shadow: var(--glow); transform: translateY(-3px); }
+.pr-more { margin-top: 28px; }
