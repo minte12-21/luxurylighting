@@ -1,0 +1,69 @@
+.ft {
+  padding: 70px 0 26px;
+  background: #030805;
+  border-top: 1px solid var(--line);
+  color: #c5d4cb;
+}
+
+.ft-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
+
+.ft-logo { display: inline-flex; align-items: center; gap: 12px; }
+.ft-logo img { width: 52px; height: 52px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(62, 224, 106, 0.5)); }
+.ft-logo span { display: flex; flex-direction: column; line-height: 1; }
+.ft-logo b { font-family: var(--font-head), sans-serif; font-size: 22px; font-weight: 800; letter-spacing: 0.1em; color: var(--green); }
+.ft-logo i { margin-top: 4px; font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: 0.42em; color: #fff; }
+.ft-brand p { margin: 16px 0 0; max-width: 340px; font-size: 14.5px; color: var(--muted); }
+
+.ft-socials { margin-top: 20px; display: flex; gap: 10px; }
+.ft-socials a {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  color: #e6efe9;
+  transition: all 0.3s;
+}
+.ft-socials a:hover { background: var(--green); color: var(--on-green); box-shadow: var(--glow); transform: translateY(-3px); }
+
+.ft h4 { margin-bottom: 18px; font-size: 16px; color: #fff; letter-spacing: 0.02em; }
+.ft ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.ft ul a, .ft ul span { font-size: 14.5px; color: var(--muted); transition: color 0.2s, padding 0.2s; }
+.ft ul a:hover { color: var(--green); padding-left: 5px; }
+
+.ft-contact li { display: flex; align-items: flex-start; gap: 10px; }
+.ft-contact svg { flex: none; margin-top: 3px; color: var(--green); }
+
+.ft-bottom {
+  margin-top: 50px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.ft-bottom p { margin: 0; font-size: 13.5px; color: #7f9488; }
+.ft-credit a { color: var(--green); font-weight: 600; }
+.ft-credit a:hover { text-decoration: underline; }
+
+.ft-top {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: var(--on-green);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.ft-top:hover { transform: translateY(-4px); box-shadow: var(--glow); }
+
+@media (min-width: 700px) {
+  .ft-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .ft-grid { grid-template-columns: 1.5fr 0.8fr 1.1fr 1.3fr; gap: 48px; }
+}

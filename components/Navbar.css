@@ -1,0 +1,181 @@
+.nv {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 60;
+  background: rgba(5, 11, 7, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.nv-scrolled {
+  background: rgba(5, 11, 7, 0.94);
+  border-bottom-color: var(--line);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+.nv-bar {
+  max-width: 1240px;
+  margin: 0 auto;
+  height: 72px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nv-logo { display: flex; align-items: center; gap: 8px; flex: none; }
+.nv-logo img { width: 42px; height: 42px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(62, 224, 106, 0.55)); }
+.nv-brand { display: flex; flex-direction: column; line-height: 1; }
+.nv-brand b { font-family: var(--font-head), sans-serif; font-size: 17px; font-weight: 800; letter-spacing: 0.1em; color: var(--green); }
+.nv-brand i { margin-top: 3px; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: 0.4em; color: #fff; }
+
+.nv-links { display: none; align-items: center; gap: 6px; }
+.nv-links a {
+  position: relative;
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #d3e0d8;
+  transition: color 0.2s;
+}
+.nv-links a::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+  transform: scaleX(0);
+  transition: transform 0.25s;
+}
+.nv-links a:hover,
+.nv-links a.nv-active { color: var(--green); }
+.nv-links a:hover::after,
+.nv-links a.nv-active::after { transform: scaleX(1); }
+
+.nv-right { display: flex; align-items: center; gap: 8px; }
+
+.nv-search {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.nv-search:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px rgba(62, 224, 106, 0.18); }
+.nv-search input {
+  width: 150px;
+  background: none;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+}
+.nv-search input::placeholder { color: var(--muted); }
+
+.nv-phones { display: none; flex-direction: column; line-height: 1.3; }
+.nv-phones a { font-size: 13px; font-weight: 600; color: #d3e0d8; transition: color 0.2s; }
+.nv-phones a:hover { color: var(--green); }
+
+/* Call Now: text is ALWAYS visible */
+.nv-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--on-green);
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.nv-call:hover { box-shadow: var(--glow); transform: translateY(-2px); }
+
+.nv-burger {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.nv-burger:hover { color: var(--green); }
+
+/* mobile dropdown */
+.nv-mobile {
+  margin: 0 12px 12px;
+  padding: 14px;
+  border-radius: 24px;
+  background: rgba(8, 19, 12, 0.98);
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  display: grid;
+  gap: 4px;
+}
+.nv-search-m { display: flex; width: 100%; margin-bottom: 6px; }
+.nv-search-m input { width: 100%; }
+.nv-mobile > a {
+  padding: 13px 16px;
+  border-radius: 14px;
+  font-weight: 600;
+  color: #e5efe9;
+}
+.nv-mobile > a:hover { background: rgba(62, 224, 106, 0.1); color: var(--green); }
+.nv-mobile-phones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.nv-mobile-phones a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 8px;
+  border-radius: 999px;
+  background: rgba(62, 224, 106, 0.1);
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 360px) {
+  .nv-brand b { font-size: 15px; }
+  .nv-brand i { font-size: 9px; }
+  .nv-call { padding: 0 12px; font-size: 13px; }
+}
+@media (min-width: 640px) {
+  .nv-bar { padding: 0 20px; height: 76px; gap: 18px; }
+  .nv-logo img { width: 46px; height: 46px; }
+  .nv-brand b { font-size: 20px; }
+  .nv-brand i { font-size: 12px; letter-spacing: 0.42em; }
+  .nv-call { height: 44px; padding: 0 22px; font-size: 15px; }
+  .nv-right { gap: 12px; }
+}
+@media (min-width: 960px) {
+  .nv-links { display: flex; }
+  .nv-burger { display: none; }
+  .nv-mobile { display: none; }
+}
+@media (min-width: 1120px) {
+  .nv-search { display: flex; }
+}
+@media (min-width: 1280px) {
+  .nv-phones { display: flex; }
+}

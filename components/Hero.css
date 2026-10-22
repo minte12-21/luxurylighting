@@ -1,0 +1,120 @@
+.hr {
+  position: relative;
+  min-height: clamp(600px, 88vh, 780px);
+  display: flex;
+  align-items: center;
+  padding: 110px 0 90px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.hr-bg { position: absolute; inset: 0; }
+.hr-img { object-fit: cover; object-position: 70% center; }
+
+.hr-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 11, 7, 0.97) 0%, rgba(5, 11, 7, 0.82) 42%, rgba(5, 11, 7, 0.2) 100%),
+    linear-gradient(180deg, rgba(5, 11, 7, 0.55) 0%, transparent 30%);
+}
+.hr-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  background: linear-gradient(to top, rgba(5, 11, 7, 0.9), transparent);
+}
+
+.hr-inner { position: relative; width: 100%; }
+.hr-content { max-width: 600px; }
+
+.hr-tag { font-size: 14px; margin-bottom: 14px; }
+
+.hr-title {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(50px, 9vw, 96px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+.hr-title .text-green { text-shadow: 0 0 40px rgba(62, 224, 106, 0.35); }
+
+.hr-desc {
+  margin: 24px 0 0;
+  max-width: 480px;
+  color: #c9d8cf;
+  font-size: 17px;
+}
+
+.hr-badges {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 0;
+}
+.hr-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 22px;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #e6efe9;
+}
+.hr-badge:first-child { padding-left: 0; border-left: none; }
+.hr-badge-icon { color: var(--green); display: grid; place-items: center; }
+
+.hr-btn {
+  margin-top: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 7px 7px 30px;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--on-green);
+  font-weight: 700;
+  font-size: 17px;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.hr-btn span {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--on-green);
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s;
+}
+.hr-btn:hover { box-shadow: var(--glow); transform: translateY(-3px); }
+.hr-btn:hover span { transform: translateX(4px); }
+
+/* ---------- MOBILE: compact like the design, 3 badges in ONE row ---------- */
+@media (max-width: 700px) {
+  .hr { min-height: 0; padding: 92px 0 40px; }
+  .hr-img { object-position: 80% center; }
+  .hr-overlay {
+    background:
+      linear-gradient(90deg, rgba(5, 11, 7, 0.93) 0%, rgba(5, 11, 7, 0.6) 58%, rgba(5, 11, 7, 0.1) 100%),
+      linear-gradient(180deg, rgba(5, 11, 7, 0.5) 0%, transparent 30%);
+  }
+  .hr-fade { height: 60px; }
+
+  .hr-content { max-width: none; }
+  .hr-tag { font-size: 10.5px; letter-spacing: 0.18em; margin-bottom: 8px; }
+  .hr-title { font-size: clamp(34px, 10.5vw, 44px); }
+  .hr-desc { font-size: 12.5px; margin-top: 14px; max-width: 64%; line-height: 1.5; }
+
+  .hr-badges { flex-wrap: nowrap; gap: 0; margin-top: 18px; width: 100%; }
+  .hr-badge { flex: 1 1 0; min-width: 0; padding: 0 8px; gap: 6px; font-size: 10px; }
+  .hr-badge:first-child { padding-left: 0; }
+  .hr-badge-icon svg { width: 18px; height: 18px; }
+
+  .hr-btn { margin-top: 20px; font-size: 14px; padding: 5px 5px 5px 22px; gap: 10px; }
+  .hr-btn span { width: 34px; height: 34px; }
+}
