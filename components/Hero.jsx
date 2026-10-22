@@ -12,16 +12,29 @@ export default function Hero() {
   return (
     <section id="home" className="hr">
       <div className="hr-bg">
+        {/* DESKTOP IMAGE */}
         <Image
           src="/images/hero.webp"
-          alt="Luxury Electrical lighting products"
+          alt="Luxury Electrical"
           fill
           priority
           sizes="100vw"
-          className="hr-img"
+          className="hr-img desktop-img"
         />
+        
+        {/* MOBILE IMAGE */}
+        <Image
+          src="/images/hero-mobile.webp"
+          alt="Luxury Electrical"
+          fill
+          priority
+          sizes="100vw"
+          className="hr-img mobile-img"
+        />
+        
         <div className="hr-overlay" />
       </div>
+      
       <span className="hr-swoosh" />
 
       <div className="container hr-inner">
